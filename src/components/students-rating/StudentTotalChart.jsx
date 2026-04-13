@@ -1,0 +1,90 @@
+import Highcharts from "highcharts";
+import HighchartsReact from "highcharts-react-official";
+import { memo, useContext } from "react";
+import { FacultyContext } from "../../context/FacultyProvider";
+
+const StudentTotalChart = () => {
+  const { studentsData } = useContext(FacultyContext);
+  const data = [
+    {
+      name: "Davlat granti",
+      // y: studentsData?.grand,
+      y: 313,
+      color: "#cce6ff",
+    },
+    {
+      name: "To‘lov shartnoma",
+      // y: studentsData?.contract,
+      y: 900,
+      color: "#007bff",
+    },
+  ];
+  const options = {
+    chart: {
+      type: "pie",
+      height: "400px",
+    },
+    title: {
+      // text: `JAMI TALABALAR SONI: ${studentsData?.total} nafar`,
+       text: `JAMI TALABALAR SONI: 2213 nafar`,
+      align: "left",
+      style: {
+        fontSize: "15px",
+        fontWeight: "bold",
+      },
+    },
+    tooltip: {
+      pointFormat: "{series.name}: <b>{point.percentage:.1f}%</b>",
+    },
+    plotOptions: {
+      pie: {
+        innerSize: "60%",
+        allowPointSelect: true,
+        cursor: "pointer",
+        dataLabels: {
+          enabled: true,
+          format: "{point.percentage:.1f} %",
+        },
+      },
+    },
+    series: [
+      {
+        name: "Foizi",
+        colorByPoint: true,
+        data: data,
+      },
+    ],
+    credits: {
+      enabled: false,
+    },
+  };
+
+  return (
+    <div className="flex flex-col border-[1px] border-[rgba(232, 232, 232, 1)] p-6 rounded-lg">
+      <HighchartsReact highcharts={Highcharts} options={options} />
+      <div className="info flex flex-col text-justify gap-3 border-[1px] border-solid border-[rgba(232, 232, 232, 1)] rounded-[10.33px] p-[15px]">
+        {data.map((item) => (
+          <div
+            key={item.name}
+            className="info__row flex items-center justify-between"
+          >
+            <div className="flex items-center gap-1">
+              <span
+                style={{ backgroundColor: item.color }}
+                className="block rounded-full w-[0.75rem] h-[0.75rem]"
+              ></span>
+              <span className="min-w-[12rem] text-base font-bold pl-[0.6rem] pr-[1rem]">
+                {item.name}
+              </span>
+            </div>
+            <span className="block text-base font-bold text-[rgba(115, 115, 115, 1)]">
+              {item.y}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default memo(StudentTotalChart);
